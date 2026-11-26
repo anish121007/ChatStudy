@@ -73,6 +73,49 @@ Client-server chat applications are versatile tools that facilitate real-time co
 
 Client-server chat applications are foundational to real-time communication over networks. They incorporate principles of socket programming, communication protocols, and security mechanisms to provide a seamless user experience. Understanding the basics of client-server chat applications is essential for developers involved in networked application development, as they form the backbone of various collaborative communication systems. As technology evolves, chat applications continue to adapt, incorporating new features and technologies to enhance user interaction and connectivity.
 
+## Program: 
+### server.py
+```py
+import socket
+
+server = socket.socket()
+host = "localhost"
+port = 8081
+
+server.bind((host, port))
+server.listen(1)
+print("Server waiting on port", port)
+
+conn, addr = server.accept()
+print("Connected by", addr)
+
+while True:
+    msg = input(">> ")
+    conn.send(msg.encode())
+
+    reply = conn.recv(1024).decode()
+    print("Client:", reply)
+```
+### client.py
+```
+import socket
+
+client = socket.socket()
+host = "localhost"
+port = 8081
+
+client.connect((host, port))
+print("Connected to server")
+
+while True:
+    msg = client.recv(1024).decode()
+    print("Server:", msg)
+
+    reply = input(">> ")
+    client.send(reply.encode())
+```
+## Output:
+<img width="1917" height="1025" alt="image" src="https://github.com/user-attachments/assets/135f6088-9b12-466c-889f-f59f7a09abe0" />
 
 ## Result:
 
